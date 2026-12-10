@@ -59,6 +59,7 @@
     .metric-button:focus-visible{outline:2px solid #79acd0;outline-offset:-4px}
     .metric-button.primary{background:transparent}
     .metric-button small{display:block;color:#6d849a;font-size:12px}
+    .coverage-title{display:block;margin-bottom:5px;padding-left:8px;border-left:3px solid #3c88bc;color:#294968;font-size:14px;font-weight:700;line-height:1.3}
     .value{display:block;margin:14px 0 7px;color:#236b9e;font-size:30px;font-weight:bold;letter-spacing:-.5px;font-variant-numeric:tabular-nums}
     .value em{font-size:13px;font-style:normal;font-weight:normal;margin-left:4px}
     .note{color:#7d92a8;font-size:11px;line-height:1.7}
@@ -89,6 +90,10 @@
     .supplementary-metric:first-child{border-left:0;padding-left:0}
     .supplementary-metric small{display:block;font-size:10px;line-height:1.5}
     .supplementary-value{display:block;margin-top:4px;color:#236b9e;font-size:20px;font-weight:bold;line-height:1.4;white-space:nowrap;font-variant-numeric:tabular-nums}
+    .refund-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .refund-dimensions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:6px;padding-top:6px;border-top:1px solid #edf1f7}
+    .refund-dimension small{color:#71889d}
+    .refund-dimension strong{display:block;margin-top:2px;color:#527a98;font-size:12px;line-height:1.3;white-space:nowrap;font-variant-numeric:tabular-nums}
     .product-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
     .product-card{min-width:0;padding:15px 17px;border:1px solid #cbdce9;border-radius:16px;background:linear-gradient(145deg,#f8fbfe 0%,#fff 70%);box-shadow:0 9px 24px #173b5b12}
     .product-card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;padding-bottom:9px;border-bottom:1px solid #e6eef5}
@@ -98,6 +103,7 @@
     .product-metric{min-width:0;padding:8px 10px;border:1px solid #e6eef5;border-radius:9px;background:linear-gradient(145deg,#f2f7fb,#f9fbfd)}
     .product-metric small{display:block;font-size:10px;line-height:1.5}
     .product-value{display:block;margin-top:4px;color:#236b9e;font-size:17px;font-weight:bold;line-height:1.4;white-space:nowrap;font-variant-numeric:tabular-nums}
+    .product-today-value{display:block;margin-top:4px;color:#c6535d;font-size:10px;line-height:1.4;white-space:nowrap;font-variant-numeric:tabular-nums}
     .target-progress{height:5px;margin-top:8px;overflow:hidden;border-radius:8px;background:#dfeaf2}
     .target-progress span{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,#347eaa,#75b7c8)}
     .target-note{display:block;margin-top:4px;color:#8296ab;font-size:9px;white-space:nowrap}
@@ -172,20 +178,6 @@
     .panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:20px;padding-bottom:13px;border-bottom:1px solid #edf2f7}
     .panel-head small{display:block;margin-top:5px;font-size:11px}
     .tag{white-space:nowrap;font-size:10px;border:1px solid #dce9f4;border-radius:20px;padding:5px 10px;color:#4f7899;background:#f2f8fc}
-    .chart{display:grid;grid-template-columns:1fr 1fr;gap:4px 24px}
-    .bar-row{display:grid;grid-template-columns:65px minmax(0,1fr) 48px;align-items:center;gap:8px;padding:8px 7px;font-size:11px;border-radius:7px;transition:background .15s}
-    .bar-row:hover{background:#f6f9fc}
-    .store-name{border:0;background:none;color:#405975;text-align:left;padding:3px 0;font-size:11px}
-    .store-name:hover{color:#3978cf;text-decoration:underline}
-    .track{height:7px;border-radius:10px;background:#edf2f7;overflow:hidden}
-    .fill{height:100%;border-radius:10px;box-shadow:0 1px 3px #27456325}
-    .percent{text-align:right;font-variant-numeric:tabular-nums;color:#385976;font-weight:bold}
-    .chart-foot{display:flex;gap:13px;flex-wrap:wrap;font-size:10px;color:#71869b;padding-top:16px;margin-top:12px;border-top:1px solid #edf1f7}
-    .plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:12px}
-    .card{background:linear-gradient(145deg,#fff,#fbfdff);border:1px solid #e0e9f2;border-radius:13px;padding:18px;min-width:0;box-shadow:0 5px 16px #203b5e07}
-    .card.priority{border-top:3px solid #d89365}
-    .card p{font-size:12px;line-height:1.8;color:#71869b}
-    .action{background:#f5f8fc;border:1px solid #edf2f7;padding:12px;border-radius:8px;line-height:1.8;font-size:12px}
     .foot{font-size:11px;color:#8296ab;line-height:1.8;margin:18px 0}
     .empty{background:#fff5e3;color:#8b6523;padding:14px;border-radius:8px}
     .launch{position:fixed;right:24px;bottom:20px;z-index:8;border:0;border-radius:25px;padding:13px 20px;background:linear-gradient(110deg,#407fe1,#7858d2);color:white;box-shadow:0 6px 25px #354aa050}
@@ -200,7 +192,7 @@
     th{position:sticky;top:0;background:#f3f7fc;color:#7088a2;z-index:2}
     td small{display:block;font-size:10px}
     @media(max-width:1150px){.invitation-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.invitation-card:nth-child(3){border-right:0}.invitation-card:nth-child(n+4){border-top:1px solid #e2ebf3}.loss-analysis-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-    @media(max-width:900px){.plans{grid-template-columns:1fr}.chart{grid-template-columns:1fr}.production-card{flex-basis:100%;min-width:0}.product-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:900px){.production-card{flex-basis:100%;min-width:0}.product-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
     @media(max-width:700px){
       main{padding:16px 14px 28px}
       .topbar{padding:19px 18px;border-radius:14px}
@@ -281,7 +273,6 @@
       <section id="service-panel" role="tabpanel" aria-labelledby="service-tab" hidden>
         <div class="empty">售后经营页待接入专属指标口径；本版先完成集团续保客户覆盖分析。</div>
       </section>
-      <p class="foot">演示数据，不代表集团真实客户或经营结果。客户跨店去重规则、保险有效期、集团与厂家数据口径需与数据负责人确认后再接入真实数据。</p>
     </main>
   </div>
   <dialog id="details" aria-labelledby="dialog-title">
@@ -306,11 +297,30 @@
         const commercialPremium=monthlyPolicies*(1850+i%4*120);
         const driverAccidentPolicies=Math.round(monthlyPolicies*(.38+i%6*.025));
         const wuyouUnits=8+i%6;
-        const wuyouAmount=wuyouUnits*(920+i%5*85);
+        const wuyouUnitAmount=920+i%5*85;
+        const wuyouAmount=wuyouUnits*wuyouUnitAmount;
+        const wuyouTodayUnits=(i%3===0?0:1)+(i%7===0?1:0);
+        const wuyouTodayAmount=wuyouTodayUnits*wuyouUnitAmount;
+        const wuyouMargin=.32+i%4*.025;
+        const wuyouTargetAmount=wuyouAmount*(1.15+i%4*.08);
         const oldFriendUnits=12+i%8;
-        const oldFriendAmount=oldFriendUnits*(260+i%4*35);
+        const oldFriendUnitAmount=260+i%4*35;
+        const oldFriendAmount=oldFriendUnits*oldFriendUnitAmount;
+        const oldFriendTodayUnits=i%4===0?1:0;
+        const oldFriendTodayAmount=oldFriendTodayUnits*oldFriendUnitAmount;
+        const oldFriendMargin=.38+i%3*.03;
+        const oldFriendTargetAmount=oldFriendAmount*(1.12+i%4*.09);
         const courtesyCarUnits=2+i%4;
-        const courtesyCarAmount=courtesyCarUnits*(680+i%3*90);
+        const courtesyCarUnitAmount=680+i%3*90;
+        const courtesyCarAmount=courtesyCarUnits*courtesyCarUnitAmount;
+        const courtesyCarTodayUnits=i%3===0?1:0;
+        const courtesyCarTodayAmount=courtesyCarTodayUnits*courtesyCarUnitAmount;
+        const courtesyCarMargin=.24+i%4*.025;
+        const courtesyCarTargetAmount=courtesyCarAmount*(1.18+i%4*.08);
+        const newCarRefunds=i%3+1;
+        const retentionRefunds=(i+1)%3+1;
+        const newCarRefundsThisMonth=Math.round(newCarRefunds*(.4+i%4*.1));
+        const retentionRefundsThisMonth=Math.round(retentionRefunds*(.4+i%4*.1));
         const makeInviteMetrics=(today)=>{
           const factor=today?1:16+i%5;
           const invitations=Math.round((today?18+i%7:245+i*17)*factor);
@@ -339,9 +349,9 @@
           todayPremium:todayPolicies*(compulsoryPremium+commercialPremium)/monthlyPolicies,
           driverAccidentPolicies,
           driverAccidentPremium:driverAccidentPolicies*(170+i%4*25),
-          wuyou:{units:wuyouUnits,amount:wuyouAmount,grossProfit:wuyouAmount*(.32+i%4*.025),targetAmount:wuyouAmount*(1.15+i%4*.08)},
-          oldFriend:{units:oldFriendUnits,amount:oldFriendAmount,grossProfit:oldFriendAmount*(.38+i%3*.03),targetAmount:oldFriendAmount*(1.12+i%4*.09)},
-          courtesyCar:{units:courtesyCarUnits,amount:courtesyCarAmount,grossProfit:courtesyCarAmount*(.24+i%4*.025),targetAmount:courtesyCarAmount*(1.18+i%4*.08)},
+          wuyou:{units:wuyouUnits,amount:wuyouAmount,grossProfit:wuyouAmount*wuyouMargin,targetAmount:wuyouTargetAmount,today:{units:wuyouTodayUnits,amount:wuyouTodayAmount,grossProfit:wuyouTodayAmount*wuyouMargin,targetAmount:wuyouTargetAmount/30}},
+          oldFriend:{units:oldFriendUnits,amount:oldFriendAmount,grossProfit:oldFriendAmount*oldFriendMargin,targetAmount:oldFriendTargetAmount,today:{units:oldFriendTodayUnits,amount:oldFriendTodayAmount,grossProfit:oldFriendTodayAmount*oldFriendMargin,targetAmount:oldFriendTargetAmount/30}},
+          courtesyCar:{units:courtesyCarUnits,amount:courtesyCarAmount,grossProfit:courtesyCarAmount*courtesyCarMargin,targetAmount:courtesyCarTargetAmount,today:{units:courtesyCarTodayUnits,amount:courtesyCarTodayAmount,grossProfit:courtesyCarTodayAmount*courtesyCarMargin,targetAmount:courtesyCarTargetAmount/30}},
           todayInvites:makeInviteMetrics(true),
           monthInvites:makeInviteMetrics(false),
           lossReasons:{
@@ -351,8 +361,12 @@
             '暂不考虑':1+i%4,
             '其他原因':1+(i*5)%4
           },
-          newCarRefunds:i%3+1,
-          retentionRefunds:(i+1)%3+1,
+          newCarRefunds,
+          newCarRefundsThisMonth,
+          newCarRefundsNonMonth:newCarRefunds-newCarRefundsThisMonth,
+          retentionRefunds,
+          retentionRefundsThisMonth,
+          retentionRefundsNonMonth:retentionRefunds-retentionRefundsThisMonth,
           renewalCost:monthlyPolicies*(85+i%5*15),
           renewalFund:monthlyPolicies*(55+i%4*12),
           renewalFuka:monthlyPolicies*(32+i%3*9),
@@ -421,7 +435,11 @@
         driverAccidentPolicies:t.driverAccidentPolicies+s.driverAccidentPolicies,
         driverAccidentPremium:t.driverAccidentPremium+s.driverAccidentPremium,
         newCarRefunds:t.newCarRefunds+s.newCarRefunds,
+        newCarRefundsThisMonth:t.newCarRefundsThisMonth+s.newCarRefundsThisMonth,
+        newCarRefundsNonMonth:t.newCarRefundsNonMonth+s.newCarRefundsNonMonth,
         retentionRefunds:t.retentionRefunds+s.retentionRefunds,
+        retentionRefundsThisMonth:t.retentionRefundsThisMonth+s.retentionRefundsThisMonth,
+        retentionRefundsNonMonth:t.retentionRefundsNonMonth+s.retentionRefundsNonMonth,
         renewalCost:t.renewalCost+s.renewalCost,
         renewalFund:t.renewalFund+s.renewalFund,
         renewalFuka:t.renewalFuka+s.renewalFuka
@@ -429,7 +447,9 @@
         customers:0,groupInsured:0,manufacturerActive:0,manufacturerInsured:0,
         monthlyPolicies:0,todayPolicies:0,premiumTotal:0,compulsoryPremium:0,commercialPremium:0,
         todayPremium:0,driverAccidentPolicies:0,driverAccidentPremium:0,
-        newCarRefunds:0,retentionRefunds:0,renewalCost:0,renewalFund:0,renewalFuka:0
+        newCarRefunds:0,newCarRefundsThisMonth:0,newCarRefundsNonMonth:0,
+        retentionRefunds:0,retentionRefundsThisMonth:0,retentionRefundsNonMonth:0,
+        renewalCost:0,renewalFund:0,renewalFuka:0
       });
       const metricButton=(metric,label,primary=false)=>`<button class="metric-button${primary?' primary':''}" data-detail="${metric}" aria-label="查看${label}的各店情况">`;
       function renderAiAdvice(list){
@@ -469,7 +489,6 @@
           return;
         }
         const t=totals(list);
-        const ranked=[...list].sort((a,b)=>b.groupInsured/b.customers-a.groupInsured/a.customers);
         const amount=value=>value>=10000?`${(value/10000).toFixed(1)} 万元`:`${number(Math.round(value))} 元`;
         const productionMetrics=[
           ['本月出单数',`${number(t.monthlyPolicies)} 单`],
@@ -484,8 +503,8 @@
           ['驾意险渗透率',rate(t.driverAccidentPolicies,t.monthlyPolicies)]
         ];
         const refundMetrics=[
-          ['新车退单',`${number(t.newCarRefunds)} 单`],
-          ['保客退单',`${number(t.retentionRefunds)} 单`]
+          {label:'新车退单',total:t.newCarRefunds,thisMonth:t.newCarRefundsThisMonth,nonMonth:t.newCarRefundsNonMonth},
+          {label:'保客退单',total:t.retentionRefunds,thisMonth:t.retentionRefundsThisMonth,nonMonth:t.retentionRefundsNonMonth}
         ];
         const renewalResourceMetrics=[
           ['续保成本',amount(t.renewalCost)],
@@ -501,9 +520,18 @@
             units:result.units+store[key].units,
             amount:result.amount+store[key].amount,
             grossProfit:result.grossProfit+store[key].grossProfit,
-            targetAmount:result.targetAmount+store[key].targetAmount
-          }),{units:0,amount:0,grossProfit:0,targetAmount:0});
-          return {label,...totals,achievement:totals.targetAmount?totals.amount/totals.targetAmount*100:0};
+            targetAmount:result.targetAmount+store[key].targetAmount,
+            todayUnits:result.todayUnits+store[key].today.units,
+            todayAmount:result.todayAmount+store[key].today.amount,
+            todayGrossProfit:result.todayGrossProfit+store[key].today.grossProfit,
+            todayTargetAmount:result.todayTargetAmount+store[key].today.targetAmount
+          }),{units:0,amount:0,grossProfit:0,targetAmount:0,todayUnits:0,todayAmount:0,todayGrossProfit:0,todayTargetAmount:0});
+          return {
+            label,
+            ...totals,
+            achievement:totals.targetAmount?totals.amount/totals.targetAmount*100:0,
+            todayAchievement:totals.todayTargetAmount?totals.todayAmount/totals.todayTargetAmount*100:0
+          };
         });
         const lossAnalysis=lossReasonNames.map(reason=>({
           reason,
@@ -540,7 +568,7 @@
           <div class="summary-cards">
             <div class="coverage-card">
               ${metricButton('customers','近一年活跃客户数',true)}
-                <small>近一年活跃客户数</small>
+                <strong class="coverage-title">近一年活跃客户数</strong>
                 <span class="value">${number(t.customers)}<em>人</em></span>
                 <span class="note">近一年活跃客户 · 点击查看门店</span>
               </button>
@@ -571,8 +599,15 @@
           <div class="supplementary-cards">
             <section class="supplementary-card" aria-label="退单">
               <div class="supplementary-head"><h3>退单</h3><small>当前筛选 · 本月模拟</small></div>
-              <div class="supplementary-grid">${refundMetrics.map(([label,value])=>`
-                <div class="supplementary-metric"><small>${label}</small><strong class="supplementary-value">${value}</strong></div>
+              <div class="supplementary-grid refund-grid">${refundMetrics.map(metric=>`
+                <div class="supplementary-metric">
+                  <small>${metric.label}</small>
+                  <strong class="supplementary-value">${number(metric.total)} 单</strong>
+                  <div class="refund-dimensions">
+                    <div class="refund-dimension"><small>本月</small><strong>${number(metric.thisMonth)} 单</strong></div>
+                    <div class="refund-dimension"><small>非本月</small><strong>${number(metric.nonMonth)} 单</strong></div>
+                  </div>
+                </div>
               `).join('')}</div>
             </section>
             <section class="supplementary-card" aria-label="续保成本与资源">
@@ -582,20 +617,21 @@
               `).join('')}</div>
             </section>
           </div>
-          <div class="section"><h2>副营产品</h2><small>台次、金额、毛利及金额目标达成率 · 当前筛选 · 本月模拟</small></div>
+          <div class="section"><h2>副营产品</h2><small>今日及本月台次、金额、毛利和金额目标达成率 · 当前筛选 · 模拟（今日目标按月目标 / 30 估算）</small></div>
           <div class="product-cards">
             ${productMetrics.map(product=>`
               <section class="product-card" aria-label="${product.label}副营产品">
-                <div class="product-card-head"><h3>${product.label}</h3><small>本月 · 模拟</small></div>
+                <div class="product-card-head"><h3>${product.label}</h3><small>今日 + 本月 · 模拟</small></div>
                 <div class="product-metrics">
-                  <div class="product-metric"><small>台次</small><strong class="product-value">${number(product.units)} 台</strong></div>
-                  <div class="product-metric"><small>金额</small><strong class="product-value">${amount(product.amount)}</strong></div>
-                  <div class="product-metric"><small>毛利</small><strong class="product-value">${amount(product.grossProfit)}</strong></div>
+                  <div class="product-metric"><small>台次 · 本月</small><strong class="product-value">${number(product.units)} 台</strong><small class="product-today-value">今日 ${number(product.todayUnits)} 台</small></div>
+                  <div class="product-metric"><small>金额 · 本月</small><strong class="product-value">${amount(product.amount)}</strong><small class="product-today-value">今日 ${amount(product.todayAmount)}</small></div>
+                  <div class="product-metric"><small>毛利 · 本月</small><strong class="product-value">${amount(product.grossProfit)}</strong><small class="product-today-value">今日 ${amount(product.todayGrossProfit)}</small></div>
                   <div class="product-metric">
                     <small>目标达成 · 按金额</small>
                     <strong class="product-value">${product.achievement.toFixed(1)}%</strong>
                     <div class="target-progress" role="img" aria-label="目标达成 ${product.achievement.toFixed(1)}%"><span style="width:${Math.min(product.achievement,100)}%"></span></div>
-                    <small class="target-note">实际 ${amount(product.amount)} / 目标 ${amount(product.targetAmount)}</small>
+                    <small class="target-note">本月 ${amount(product.amount)} / 目标 ${amount(product.targetAmount)}</small>
+                    <small class="product-today-value">今日达成 ${product.todayAchievement.toFixed(1)}%</small>
                   </div>
                 </div>
               </section>
@@ -650,32 +686,13 @@
             <div class="loss-note">战败原因占比 = 该原因战败数 / 总战败数；总战败占本月任务比例 = 总战败数 / 本月首次与再次任务数合计。演示数据，实际战败原因分类及统计口径需与业务确认。</div>
           </section>
           <div class="definition"><b>活跃客户口径：</b>近一年有有效保险历史或有有效工单的去重客户。集团在保率以集团活跃客户数为分母；厂家在保率以厂家活跃客户数为分母。</div>
-          <div class="section"><h2>各店活跃客户在保率</h2><small>集团口径 · 点击门店查看双口径明细</small></div>
-          <div class="panel">
-            <div class="panel-head"><div><h3>集团口径在保率 · 门店排名</h3><small>集团活跃且有有效保险的客户 / 集团活跃客户</small></div><span class="tag">${list.length} 家门店</span></div>
-            <div class="chart">${ranked.map(s=>{
-              const value=s.groupInsured/s.customers*100;
-              const color=value<60?'#d28c7c':value<68?'#d4ae69':'#5f9faa';
-              return `<div class="bar-row">
-                <button class="store-name" data-store="${s.id}">${s.name}</button>
-                <div class="track" role="img" aria-label="${s.name}集团活跃客户在保率 ${value.toFixed(1)}%"><div class="fill" style="width:${value}%;background:${color}"></div></div>
-                <span class="percent">${value.toFixed(1)}%</span>
-              </div>`;
-            }).join('')}</div>
-            <div class="chart-foot"><span>在保率 = 当前有效保险客户 / 集团活跃客户</span><span>门店数据为模拟示例</span></div>
-          </div>
-          <div class="section"><h2>集团续保管理建议</h2><small>基于活跃客户识别与在保覆盖情况</small></div>
-          <div class="plans">
-            <article class="card priority"><h3>补齐客户识别</h3><p class="action">统一有效保险历史与有效工单的客户匹配规则，优先核对未匹配、重复及跨店归属客户。</p><small>牵头：集团客户运营 / 数据治理</small></article>
-            <article class="card"><h3>聚焦未在保客户</h3><p class="action">按到期时间、客户价值和最近联系结果分层派发任务，记录触达结果与下一步计划。</p><small>牵头：门店续保团队</small></article>
-            <article class="card"><h3>集团周度复盘</h3><p class="action">并列跟踪集团与厂家口径覆盖率，先核实分母差异，再对低覆盖门店复盘客户结构与执行过程。</p><small>牵头：集团保客负责人 · 每周复盘</small></article>
-          </div>`;
+          `;
       }
-      function showDetails(metric,storeId){
+      function showDetails(metric){
         const list=filtered();
-        const selected=storeId===undefined?list:list.filter(s=>s.id===Number(storeId));
+        const selected=list;
         const names={customers:'近一年活跃客户数',group:'集团活跃客户在保率',manufacturer:'厂家活跃客户数在保率'};
-        $('dialog-title').textContent=storeId===undefined?`${names[metric]} · 门店分布`:`${selected[0]?.name||'门店'} · 活跃客户在保情况`;
+        $('dialog-title').textContent=`${names[metric]} · 门店分布`;
         $('dialog-content').innerHTML=`
           <p class="muted">当前筛选范围 · ${selected.length} 家门店 · 虚构示例数据</p>
           <div class="table-wrap"><table><thead><tr><th>门店 / 区域</th><th>有效客户数</th><th>有效客户出单数</th><th>活跃客户在保率</th><th>总出单数</th><th>厂家活跃客户在保率</th></tr></thead>
@@ -798,8 +815,6 @@
         if(event.target.closest('[data-production-details]')){showProductionDetails();return;}
         const detail=event.target.closest('[data-detail]');
         if(detail){showDetails(detail.dataset.detail);return;}
-        const store=event.target.closest('[data-store]');
-        if(store)showDetails('customers',store.dataset.store);
       });
       $('dialog-close').addEventListener('click',()=>$('details').close());
       $('details').addEventListener('click',event=>{
