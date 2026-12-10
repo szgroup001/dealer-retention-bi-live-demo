@@ -22,6 +22,14 @@
     .eyebrow{font-size:10px;letter-spacing:1.8px;color:#a8c9e6}
     .muted,small{color:#7d92a8;line-height:1.8}
     .demo-badge{position:relative;z-index:1;background:#ffffff16;border:1px solid #ffffff30;color:#eaf4fb;padding:8px 12px;border-radius:20px;font-size:11px;backdrop-filter:blur(8px)}
+    .topbar-tools{position:relative;z-index:1;display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+    .date-filter{display:flex;align-items:center;gap:7px;padding:7px 10px;border:1px solid #ffffff30;border-radius:10px;background:#ffffff12;color:#eaf4fb}
+    .date-filter-label{color:#d6e8f5;font-size:10px;white-space:nowrap}
+    .date-filter input{width:128px;padding:6px 7px;border:1px solid #ffffff40;border-radius:6px;background:#ffffffed;color:#294968;font-size:11px}
+    .date-filter-separator{color:#c4d9e8;font-size:10px}
+    .date-today{padding:6px 8px;border:1px solid #ffffff40;border-radius:6px;background:#ffffff12;color:#eaf4fb;font-size:10px;white-space:nowrap}
+    .date-today:hover{background:#ffffff24}
+    .date-filter-error{width:100%;color:#ffe0cc;font-size:10px;text-align:right}
     .section{margin:24px 0 12px}
     .section h2{position:relative;padding-left:13px}
     .section h2:before{content:"";position:absolute;left:0;top:3px;bottom:3px;width:3px;border-radius:3px;background:#3c88bc}
@@ -197,6 +205,12 @@
       main{padding:16px 14px 28px}
       .topbar{padding:19px 18px;border-radius:14px}
       h1{font-size:23px}
+      .topbar-tools{width:100%;justify-content:flex-start}
+      .date-filter{flex:1 1 100%;min-width:0;gap:5px;padding:6px}
+      .date-filter-label{display:none}
+      .date-filter input{width:0;min-width:0;flex:1;padding:6px 4px;font-size:10px}
+      .date-today{padding:6px}
+      .date-filter-error{text-align:left}
       #scope{margin-left:0}
       .ai-advice{padding:13px}
       .ai-advice-list{grid-template-columns:1fr}
@@ -231,7 +245,17 @@
     <main>
       <header class="topbar">
         <div><small class="eyebrow">GROUP MANAGEMENT CENTER</small><h1>保客经营</h1></div>
-        <span class="demo-badge">● 演示数据 · 集团视角</span>
+        <div class="topbar-tools">
+          <div class="date-filter" role="group" aria-label="统计日期区间">
+            <span class="date-filter-label">日期区间</span>
+            <input id="date-start" type="date" aria-label="开始日期">
+            <span class="date-filter-separator" aria-hidden="true">至</span>
+            <input id="date-end" type="date" aria-label="结束日期">
+            <button type="button" class="date-today" id="date-today">今天</button>
+          </div>
+          <span class="demo-badge">● 演示数据 · 集团视角</span>
+          <small class="date-filter-error" id="date-filter-error" role="status" hidden></small>
+        </div>
       </header>
       <div class="section"><h2>集团保客经营</h2><small>指标随区域、品牌和门店搜索条件更新</small></div>
       <section class="ai-advice" aria-labelledby="ai-advice-title">
@@ -340,6 +364,30 @@
       const $=id=>document.getElementById(id);
       const rate=(numerator,denominator)=>denominator?`${(numerator/denominator*100).toFixed(1)}%`:'—';
       const number=n=>n.toLocaleString('zh-CN');
+      const localToday=()=>{
+        const now=new Date();
+        return `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
+      };
+      const dateStart=$('date-start');
+      const dateEnd=$('date-end');
+      dateStart.value=localToday();
+      dateEnd.value=dateStart.value;
+      const syncDateRange=()=>{
+        const invalid=Boolean(dateStart.value&&dateEnd.value&&dateStart.value>dateEnd.value);
+        dateStart.max=dateEnd.value||'';
+        dateEnd.min=dateStart.value||'';
+        $('date-filter-error').hidden=!invalid;
+        $('date-filter-error').textContent=invalid?'开始日期不能晚于结束日期。':'';
+        dateStart.setCustomValidity(invalid?'开始日期不能晚于结束日期。':'');
+        dateEnd.setCustomValidity(invalid?'开始日期不能晚于结束日期。':'');
+        return !invalid;
+      };
+      [dateStart,dateEnd].forEach(input=>input.addEventListener('change',syncDateRange));
+      $('date-today').addEventListener('click',()=>{
+        dateStart.value=localToday();
+        dateEnd.value=dateStart.value;
+        syncDateRange();
+      });
       let invitePeriod='todayInvites';
       const inviteDefinitions=[
         {key:'effective',label:'有效招揽率',numerator:'effectiveInvitations',denominator:'invitations',threshold:60},
