@@ -1,0 +1,764 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>集团保客经营 BI</title>
+  <style>
+    :root{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif;color:#203650;background:#f3f6fb;font-synthesis:none}
+    *{box-sizing:border-box}
+    body{margin:0;background:radial-gradient(ellipse at 10% 0%,#e8f1fd 0,transparent 34%),#f3f6fb}
+    button,input,select{font:inherit}
+    button{cursor:pointer}
+    [hidden]{display:none!important}
+    .app{min-height:100vh}
+    main{max-width:1600px;width:100%;margin:0 auto;padding:28px 34px 40px}
+    .topbar,.row,.section,.tools{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+    .topbar{position:relative;overflow:hidden;margin-bottom:24px;padding:24px 28px;border-radius:18px;background:linear-gradient(112deg,#12375e 0%,#1a4d76 52%,#267395 100%);box-shadow:0 12px 30px #173a5d20}
+    .topbar:after{content:"";position:absolute;width:280px;height:280px;right:9%;top:-190px;border:1px solid #ffffff20;border-radius:50%;box-shadow:0 0 0 26px #ffffff08,0 0 0 54px #ffffff06;pointer-events:none}
+    h1{font-size:27px;margin:6px 0 0;color:#fff;letter-spacing:.5px}
+    h2{font-size:17px;margin:0}
+    h3{font-size:15px;margin:0}
+    .eyebrow{font-size:10px;letter-spacing:1.8px;color:#a8c9e6}
+    .muted,small{color:#7d92a8;line-height:1.8}
+    .demo-badge{position:relative;z-index:1;background:#ffffff16;border:1px solid #ffffff30;color:#eaf4fb;padding:8px 12px;border-radius:20px;font-size:11px;backdrop-filter:blur(8px)}
+    .section{margin:24px 0 12px}
+    .section h2{position:relative;padding-left:13px}
+    .section h2:before{content:"";position:absolute;left:0;top:3px;bottom:3px;width:3px;border-radius:3px;background:#3c88bc}
+    .ai-advice{margin:0 0 14px;padding:15px 18px;border:1px solid #cbdce9;border-radius:15px;background:linear-gradient(120deg,#f5faff,#fff 72%);box-shadow:0 7px 20px #173b5b0b}
+    .ai-advice-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:11px}
+    .ai-advice-title{display:flex;align-items:center;gap:9px}
+    .ai-mark{display:grid;width:27px;height:27px;place-items:center;border-radius:8px;background:#e2f0f8;color:#236b9e;font-size:12px;font-weight:bold}
+    .ai-advice-title h2{font-size:14px;color:#294968}
+    .ai-advice-head small{font-size:10px}
+    .ai-advice-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+    .ai-advice-item{min-width:0;padding:9px 11px;border:1px solid #e3edf5;border-radius:9px;background:#ffffffc9}
+    .ai-advice-item strong{display:block;margin-bottom:4px;color:#39789f;font-size:11px}
+    .ai-advice-item p{margin:0;color:#526c83;font-size:11px;line-height:1.65}
+    .ai-advice-empty{grid-column:1/-1;color:#73899d;font-size:11px}
+    .tools{justify-content:flex-start;gap:12px;background:#fff;border:1px solid #e1e9f2;border-radius:13px;padding:13px 17px;margin:14px 0;box-shadow:0 5px 16px #27456308}
+    label{display:flex;align-items:center;gap:8px;color:#637c96;font-size:12px}
+    input,select{max-width:100%;border:1px solid #dce5ef;background:#f9fbfd;border-radius:8px;padding:9px 11px;color:#354f6a;outline:none;transition:border-color .18s,box-shadow .18s}
+    input:focus,select:focus{border-color:#68a3d0;box-shadow:0 0 0 3px #68a3d01c}
+    input[type=search]{width:180px}
+    #scope{margin-left:auto;color:#66819b;font-size:11px}
+    .retention-tabs{display:flex;gap:4px;margin:18px 0 16px;padding:4px;width:max-content;background:#e7edf5;border:1px solid #dfe7f0;border-radius:10px}
+    .retention-tabs button{min-width:104px;border:0;border-radius:7px;padding:9px 20px;background:transparent;color:#667e96;transition:background .18s,color .18s,box-shadow .18s}
+    .retention-tabs button.active{background:#fff;color:#1f639c;font-weight:bold;box-shadow:0 2px 8px #183e6518}
+    .coverage-card{display:grid;width:min(100%,390px);min-height:138px;grid-template-columns:minmax(0,1.55fr) minmax(118px,.9fr);gap:0;align-items:stretch;overflow:hidden;background:linear-gradient(145deg,#f8fbfe 0%,#fff 70%);border:1px solid #cbdce9;border-radius:16px;padding:0 10px;box-shadow:0 9px 24px #173b5b12}
+    .metric-button{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;width:100%;min-width:0;border:0;border-radius:10px;background:transparent;padding:17px 16px;text-align:left;color:#203f5d}
+    .metric-button:hover{background:#edf5fb}
+    .metric-button:focus-visible{outline:2px solid #79acd0;outline-offset:-4px}
+    .metric-button.primary{background:transparent}
+    .metric-button small{display:block;color:#6d849a;font-size:12px}
+    .value{display:block;margin:14px 0 7px;color:#236b9e;font-size:30px;font-weight:bold;letter-spacing:-.5px;font-variant-numeric:tabular-nums}
+    .value em{font-size:13px;font-style:normal;font-weight:normal;margin-left:4px}
+    .note{color:#7d92a8;font-size:11px;line-height:1.7}
+    .summary-cards{display:flex;align-items:stretch;gap:12px;flex-wrap:wrap}
+    .production-card{position:relative;flex:1 1 560px;min-width:min(100%,560px);background:linear-gradient(145deg,#f8fbfe 0%,#fff 70%);border:1px solid #cbdce9;border-radius:16px;padding:15px 19px;box-shadow:0 9px 24px #173b5b12;transition:box-shadow .18s,transform .18s}
+    .production-card:before{content:"";position:absolute;left:0;top:16px;bottom:16px;width:4px;border-radius:0 4px 4px 0;background:linear-gradient(#276b9a,#72b2c7)}
+    .production-card:hover,.supplementary-card:hover{box-shadow:0 12px 28px #173b5b18;transform:translateY(-1px)}
+    .production-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:11px;padding-bottom:8px;border-bottom:1px solid #e6eef5}
+    .production-head h3{font-size:14px;color:#264763}
+    .production-head small{font-size:10px;color:#527a98}
+    .production-actions{display:flex;align-items:center;gap:10px}
+    .detail-button{border:1px solid #c9dce9;border-radius:7px;background:#f4f9fc;padding:5px 9px;color:#256a99;font-size:10px;white-space:nowrap;transition:background .15s,border-color .15s}
+    .detail-button:hover{background:#e8f3fa;border-color:#94bad3}
+    .detail-button:focus-visible{outline:2px solid #79acd0;outline-offset:2px}
+    .production-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px 12px}
+    .production-metric{min-width:0;padding:7px 9px;border:1px solid #e6eef5;border-radius:9px;background:linear-gradient(145deg,#f2f7fb,#f9fbfd)}
+    .production-metric small{display:block;font-size:10px;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .production-value{display:block;margin-top:4px;color:#236b9e;font-size:17px;font-weight:bold;line-height:1.35;white-space:nowrap;font-variant-numeric:tabular-nums}
+    .production-note{margin-top:9px;padding-top:7px;border-top:1px solid #edf1f7;color:#8296ab;font-size:9px;line-height:1.6}
+    @media(min-width:1300px){.production-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+    .supplementary-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+    .supplementary-card{position:relative;min-width:0;background:linear-gradient(145deg,#f8fbfe 0%,#fff 70%);border:1px solid #cbdce9;border-radius:16px;padding:15px 18px;box-shadow:0 9px 24px #173b5b12;transition:box-shadow .18s,transform .18s}
+    .supplementary-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;padding-bottom:9px;border-bottom:1px solid #e6eef5}
+    .supplementary-head h3{font-size:14px;color:#294968}
+    .supplementary-head small{font-size:10px}
+    .supplementary-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+    .supplementary-metric{min-width:0;padding:7px 10px;border-left:1px solid #e2ebf3}
+    .supplementary-metric:first-child{border-left:0;padding-left:0}
+    .supplementary-metric small{display:block;font-size:10px;line-height:1.5}
+    .supplementary-value{display:block;margin-top:4px;color:#236b9e;font-size:20px;font-weight:bold;line-height:1.4;white-space:nowrap;font-variant-numeric:tabular-nums}
+    .product-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+    .product-card{min-width:0;padding:15px 17px;border:1px solid #cbdce9;border-radius:16px;background:linear-gradient(145deg,#f8fbfe 0%,#fff 70%);box-shadow:0 9px 24px #173b5b12}
+    .product-card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;padding-bottom:9px;border-bottom:1px solid #e6eef5}
+    .product-card-head h3{font-size:14px;color:#294968}
+    .product-card-head small{font-size:10px;color:#527a98}
+    .product-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+    .product-metric{min-width:0;padding:8px 10px;border:1px solid #e6eef5;border-radius:9px;background:linear-gradient(145deg,#f2f7fb,#f9fbfd)}
+    .product-metric small{display:block;font-size:10px;line-height:1.5}
+    .product-value{display:block;margin-top:4px;color:#236b9e;font-size:17px;font-weight:bold;line-height:1.4;white-space:nowrap;font-variant-numeric:tabular-nums}
+    .target-progress{height:5px;margin-top:8px;overflow:hidden;border-radius:8px;background:#dfeaf2}
+    .target-progress span{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,#347eaa,#75b7c8)}
+    .target-note{display:block;margin-top:4px;color:#8296ab;font-size:9px;white-space:nowrap}
+    .invitation-panel{margin-top:22px;padding:17px 19px;border:1px solid #cbdce9;border-radius:16px;background:linear-gradient(145deg,#f8fbfe 0%,#fff 70%);box-shadow:0 9px 24px #173b5b12}
+    .invitation-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid #e6eef5}
+    .invitation-heading h2{position:relative;padding-left:13px;color:#294968;font-size:15px}
+    .invitation-heading h2:before{content:"";position:absolute;left:0;top:2px;bottom:2px;width:3px;border-radius:3px;background:#3c88bc}
+    .invitation-heading small{display:block;margin-top:3px;font-size:10px}
+    .invitation-toggle{display:flex;gap:3px;padding:3px;border:1px solid #dce7f0;border-radius:9px;background:#edf3f8}
+    .invitation-toggle button{min-width:62px;padding:6px 12px;border:0;border-radius:6px;background:transparent;color:#607a92;font-size:11px}
+    .invitation-toggle button[aria-selected="true"]{background:#fff;color:#236b9e;font-weight:700;box-shadow:0 1px 5px #173b5b18}
+    .invitation-actions{display:flex;align-items:center;gap:9px}
+    .invitation-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+    .invitation-card{position:relative;min-width:0;padding:9px 13px 7px;border-right:1px solid #e2ebf3}
+    .invitation-card:last-child{border-right:0}
+    .invitation-card:before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:#3178ad}
+    .invitation-card:nth-child(5n+1):before{background:#b77826}
+    .invitation-card:nth-child(5n+2):before{background:#d94f5c}
+    .invitation-card:nth-child(5n+3):before{background:#3978e5}
+    .invitation-card:nth-child(5n+4):before{background:#d94f5c}
+    .invitation-card small{display:block;font-size:11px;font-weight:600;color:#526c83}
+    .invitation-value{display:block;margin:10px 0 8px;color:#18385b;font-size:27px;font-weight:700;line-height:1.15;letter-spacing:-.4px;font-variant-numeric:tabular-nums}
+    .invitation-detail{display:block;min-height:31px;color:#8395a9;font-size:10px;line-height:1.6}
+    .invitation-detail strong{color:#607d99;font-weight:600}
+    .invitation-alerts{margin-top:13px;padding:11px 13px;border:1px solid #f0dfc8;border-radius:10px;background:#fffaf3}
+    .invitation-alert-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:7px}
+    .invitation-alert-head strong{color:#8e6229;font-size:11px}
+    .invitation-alert-count{color:#9a7749;font-size:10px}
+    .invitation-alert-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px;max-height:132px;overflow:auto}
+    .invitation-alert-row{display:flex;align-items:flex-start;gap:7px;min-width:0;padding:5px 0;border-top:1px solid #f5ebdc}
+    .invitation-alert-store{flex:0 0 auto;color:#526c83;font-size:10px;font-weight:600}
+    .invitation-alert-issues{display:flex;flex-wrap:wrap;gap:4px}
+    .invitation-alert-issue{padding:1px 5px;border-radius:5px;background:#fff0eb;color:#b45445;font-size:9px;white-space:nowrap}
+    .invitation-alert-empty{margin:0;color:#6b8a78;font-size:10px}
+    .invitation-detail-table{min-width:1240px}
+    .invite-warning{color:#b45445;font-weight:700}
+    .loss-panel{margin-top:15px}
+    .loss-summary{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:7px}
+    .loss-task-tag{border-color:#e6a18f;background:linear-gradient(110deg,#fff0e9,#ffe4da);color:#a63f31;font-weight:700;box-shadow:0 2px 8px #c34e3220}
+    .loss-task-tag strong{margin-left:3px;color:#a52f25;font-size:14px;letter-spacing:.1px}
+    .loss-analysis-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+    .loss-cause{position:relative;min-width:0;padding:11px 12px;border:1px solid #e4ecf3;border-radius:10px;background:linear-gradient(145deg,#f5f9fc,#fff)}
+    .loss-cause.is-leading{border-color:#e2a091;background:linear-gradient(145deg,#fff0eb,#fffaf8);box-shadow:0 4px 12px #a8433020}
+    .loss-cause.is-leading:before{content:"";position:absolute;inset:0 auto 0 0;width:4px;border-radius:10px 0 0 10px;background:#d65342}
+    .loss-cause-label-row{display:flex;align-items:center;justify-content:space-between;gap:6px}
+    .loss-cause-badge{flex:0 0 auto;padding:2px 6px;border-radius:10px;background:#d65342;color:white;font-size:9px;font-weight:700}
+    .loss-cause.is-leading .loss-cause-label{color:#9e3b30}
+    .loss-cause.is-leading .loss-cause-total strong,.loss-cause.is-leading .loss-cause-share strong{color:#b43e31}
+    .loss-cause.is-leading .loss-progress{background:#f1d8d1}
+    .loss-cause.is-leading .loss-progress span{background:linear-gradient(90deg,#d65342,#ed9565)}
+    .loss-detail-table{min-width:1320px}
+    .loss-detail-table td small{display:block;color:#8093a7;font-size:10px}
+    .loss-detail-table tfoot td{background:#f3f7fc;color:#294968;font-weight:700}
+    .loss-cause-label{display:block;color:#526c83;font-size:11px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .loss-cause-total{display:flex;align-items:baseline;gap:4px;margin:9px 0 7px;color:#294968}
+    .loss-cause-total strong{font-size:21px;font-variant-numeric:tabular-nums}
+    .loss-cause-total span{color:#8093a7;font-size:10px}
+    .loss-cause-share{display:flex;justify-content:space-between;gap:8px;color:#8093a7;font-size:10px}
+    .loss-cause-share strong{color:#39799f;font-size:11px}
+    .loss-progress{height:5px;margin-top:6px;overflow:hidden;border-radius:8px;background:#e6edf3}
+    .loss-progress span{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,#78a9c5,#4f8eae)}
+    .loss-note{margin-top:10px;padding-top:8px;border-top:1px solid #edf1f7;color:#8296ab;font-size:10px}
+    .coverage-metrics{display:grid;grid-template-columns:1fr;grid-template-rows:repeat(2,minmax(0,1fr));gap:0;align-self:stretch;border-left:1px solid #dfe9f1}
+    .coverage-metrics .metric-button{padding:9px 12px;border-radius:0}
+    .coverage-metrics .metric-button+.metric-button{border-top:1px solid #e6eef5}
+    .coverage-metrics small{font-size:9px;white-space:nowrap;letter-spacing:-.2px}
+    .coverage-metrics .value{font-size:21px;margin:2px 0 0}
+    .coverage-metrics .note{display:none}
+    .coverage-card>.metric-button .note{font-size:10px;white-space:nowrap}
+    .definition{margin-top:15px;padding:12px 16px;border:1px solid #dfeaf4;border-left:3px solid #6aa2ca;border-radius:9px;background:#f8fbfe;color:#71869b;font-size:11px;line-height:1.8}
+    .panel{background:linear-gradient(160deg,#fff 0%,#fcfdff 100%);border:1px solid #e0e8f1;border-radius:16px;padding:22px 24px;min-width:0;box-shadow:0 8px 24px #203b5e09}
+    .panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:20px;padding-bottom:13px;border-bottom:1px solid #edf2f7}
+    .panel-head small{display:block;margin-top:5px;font-size:11px}
+    .tag{white-space:nowrap;font-size:10px;border:1px solid #dce9f4;border-radius:20px;padding:5px 10px;color:#4f7899;background:#f2f8fc}
+    .chart{display:grid;grid-template-columns:1fr 1fr;gap:4px 24px}
+    .bar-row{display:grid;grid-template-columns:65px minmax(0,1fr) 48px;align-items:center;gap:8px;padding:8px 7px;font-size:11px;border-radius:7px;transition:background .15s}
+    .bar-row:hover{background:#f6f9fc}
+    .store-name{border:0;background:none;color:#405975;text-align:left;padding:3px 0;font-size:11px}
+    .store-name:hover{color:#3978cf;text-decoration:underline}
+    .track{height:7px;border-radius:10px;background:#edf2f7;overflow:hidden}
+    .fill{height:100%;border-radius:10px;box-shadow:0 1px 3px #27456325}
+    .percent{text-align:right;font-variant-numeric:tabular-nums;color:#385976;font-weight:bold}
+    .chart-foot{display:flex;gap:13px;flex-wrap:wrap;font-size:10px;color:#71869b;padding-top:16px;margin-top:12px;border-top:1px solid #edf1f7}
+    .plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:12px}
+    .card{background:linear-gradient(145deg,#fff,#fbfdff);border:1px solid #e0e9f2;border-radius:13px;padding:18px;min-width:0;box-shadow:0 5px 16px #203b5e07}
+    .card.priority{border-top:3px solid #d89365}
+    .card p{font-size:12px;line-height:1.8;color:#71869b}
+    .action{background:#f5f8fc;border:1px solid #edf2f7;padding:12px;border-radius:8px;line-height:1.8;font-size:12px}
+    .foot{font-size:11px;color:#8296ab;line-height:1.8;margin:18px 0}
+    .empty{background:#fff5e3;color:#8b6523;padding:14px;border-radius:8px}
+    .launch{position:fixed;right:24px;bottom:20px;z-index:8;border:0;border-radius:25px;padding:13px 20px;background:linear-gradient(110deg,#407fe1,#7858d2);color:white;box-shadow:0 6px 25px #354aa050}
+    dialog{width:min(920px,94vw);max-height:88vh;overflow:auto;border:0;border-radius:12px;padding:22px;box-shadow:0 18px 60px #10223955;color:#233851}
+    dialog::backdrop{background:#12243c88}
+    .dialog-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+    .close{border:0;background:none;color:#718aa4;font-size:25px}
+    .table-wrap{overflow:auto;max-height:55vh;border:1px solid #dfe8f3;border-radius:9px}
+    table{width:100%;border-spacing:0;border-collapse:separate;min-width:940px}
+    .production-detail-table{min-width:1480px}
+    th,td{text-align:left;padding:11px;border-bottom:1px solid #eaf0f6;vertical-align:top;font-size:12px;line-height:1.8}
+    th{position:sticky;top:0;background:#f3f7fc;color:#7088a2;z-index:2}
+    td small{display:block;font-size:10px}
+    @media(max-width:1150px){.invitation-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.invitation-card:nth-child(3){border-right:0}.invitation-card:nth-child(n+4){border-top:1px solid #e2ebf3}.loss-analysis-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+    @media(max-width:900px){.plans{grid-template-columns:1fr}.chart{grid-template-columns:1fr}.production-card{flex-basis:100%;min-width:0}.product-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:700px){
+      main{padding:16px 14px 28px}
+      .topbar{padding:19px 18px;border-radius:14px}
+      h1{font-size:23px}
+      #scope{margin-left:0}
+      .ai-advice{padding:13px}
+      .ai-advice-list{grid-template-columns:1fr}
+      .invitation-panel{padding:14px 12px}
+      .invitation-head{align-items:flex-start}
+      .invitation-actions{flex-wrap:wrap;justify-content:flex-end;gap:6px}
+      .invitation-toggle button{min-width:52px;padding:6px 9px}
+      .coverage-card{width:100%;grid-template-columns:minmax(0,1.4fr) minmax(116px,.9fr);min-height:128px;padding:0 8px}
+      .metric-button{padding:14px 10px}
+      .coverage-metrics .metric-button{padding:9px 8px}
+      .production-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .supplementary-cards{grid-template-columns:1fr}
+      .product-cards{grid-template-columns:1fr}
+      .invitation-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+      .invitation-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .invitation-card{padding:11px 9px}
+      .invitation-card:nth-child(3){border-right:1px solid #e2ebf3}
+      .invitation-card:nth-child(even){border-right:0}
+      .invitation-card:nth-child(n+3){border-top:1px solid #e2ebf3}
+      .invitation-value{font-size:23px}
+      .invitation-alert-list{grid-template-columns:1fr}
+      .loss-analysis-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+      .supplementary-grid{gap:4px}
+      .supplementary-metric{padding:6px}
+      .supplementary-value{font-size:17px}
+      .topbar{align-items:flex-start}
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <main>
+      <header class="topbar">
+        <div><small class="eyebrow">GROUP MANAGEMENT CENTER</small><h1>保客经营</h1></div>
+        <span class="demo-badge">● 演示数据 · 集团视角</span>
+      </header>
+      <div class="section"><h2>集团保客经营</h2><small>指标随区域、品牌和门店搜索条件更新</small></div>
+      <section class="ai-advice" aria-labelledby="ai-advice-title">
+        <div class="ai-advice-head">
+          <div class="ai-advice-title"><span class="ai-mark" aria-hidden="true">AI</span><h2 id="ai-advice-title">AI 管理建议</h2></div>
+          <small>根据当前筛选指标生成 · 演示建议</small>
+        </div>
+        <div class="ai-advice-list" id="ai-advice-list" aria-live="polite"></div>
+      </section>
+      <div class="tools" aria-label="经营范围筛选">
+        <label>区域 <select id="region"><option value="">全部区域</option></select></label>
+        <label>品牌 <select id="brand"><option value="">全部品牌</option></select></label>
+        <label>门店 <input id="search" type="search" placeholder="搜索门店" aria-label="搜索门店"></label>
+        <small id="scope" aria-live="polite"></small>
+      </div>
+      <div class="retention-tabs" role="tablist" aria-label="保客经营类型">
+        <button class="active" role="tab" aria-selected="true" aria-controls="renewal-panel" id="renewal-tab" data-tab="renewal">续保</button>
+        <button role="tab" aria-selected="false" aria-controls="service-panel" id="service-tab" data-tab="service">售后</button>
+      </div>
+      <section id="renewal-panel" role="tabpanel" aria-labelledby="renewal-tab">
+        <div id="renewal-content"></div>
+      </section>
+      <section id="service-panel" role="tabpanel" aria-labelledby="service-tab" hidden>
+        <div class="empty">售后经营页待接入专属指标口径；本版先完成集团续保客户覆盖分析。</div>
+      </section>
+      <p class="foot">演示数据，不代表集团真实客户或经营结果。客户跨店去重规则、保险有效期、集团与厂家数据口径需与数据负责人确认后再接入真实数据。</p>
+    </main>
+  </div>
+  <dialog id="details" aria-labelledby="dialog-title">
+    <div class="dialog-head"><h2 id="dialog-title"></h2><button class="close" id="dialog-close" aria-label="关闭">×</button></div>
+    <div id="dialog-content"></div>
+  </dialog>
+  <script>
+    (() => {
+      'use strict';
+      const storeNames=['滨江','城南','高新','机场','湖畔','东城','西城','北站','新港','中央','山海','科技','花园','南湖','远景','新城','星河','环城'];
+      const regions=['东区','南区','西区'];
+      const brands=['奔驰','宝马','奥迪'];
+      const lossReasonNames=['价格因素','转保其他渠道','客户失联','暂不考虑','其他原因'];
+      const stores=storeNames.map((name,i)=>{
+        const customers=1200+i*47;
+        const validCustomers=Math.round(customers*(.83+i%4*.025));
+        const validCustomerIssued=Math.round(validCustomers*(.44+i%5*.035));
+        const manufacturerActive=Math.round(customers*(.68+i%5*.018));
+        const monthlyPolicies=86+i*7;
+        const todayPolicies=2+i%4;
+        const compulsoryPremium=monthlyPolicies*(780+i%4*35);
+        const commercialPremium=monthlyPolicies*(1850+i%4*120);
+        const driverAccidentPolicies=Math.round(monthlyPolicies*(.38+i%6*.025));
+        const wuyouUnits=8+i%6;
+        const wuyouAmount=wuyouUnits*(920+i%5*85);
+        const oldFriendUnits=12+i%8;
+        const oldFriendAmount=oldFriendUnits*(260+i%4*35);
+        const courtesyCarUnits=2+i%4;
+        const courtesyCarAmount=courtesyCarUnits*(680+i%3*90);
+        const makeInviteMetrics=(today)=>{
+          const factor=today?1:16+i%5;
+          const invitations=Math.round((today?18+i%7:245+i*17)*factor);
+          const effectiveInvitations=Math.round(invitations*(.58+i%6*.025));
+          const firstTasks=Math.round(invitations*(.78+i%4*.04));
+          const firstCompleted=Math.round(firstTasks*(.68+i%5*.035));
+          const repeatTasks=Math.round(invitations*(.3+i%4*.035));
+          const repeatCompleted=Math.round(repeatTasks*(.55+i%5*.045));
+          const appointments=Math.round(invitations*(.24+i%5*.025));
+          const arrived=Math.round(appointments*(.22+i%5*.035));
+          const storeVisits=Math.round((today?12+i%7:175+i*12)*factor);
+          const preVisitFollowups=Math.round(storeVisits*(.12+i%6*.025));
+          return {invitations,effectiveInvitations,firstTasks,firstCompleted,repeatTasks,repeatCompleted,appointments,arrived,storeVisits,preVisitFollowups};
+        };
+        return {
+          id:i,name:name+'店',region:regions[i%regions.length],brand:brands[Math.floor(i/3)%brands.length],
+          customers,
+          validCustomers,
+          validCustomerIssued,
+          totalPolicies:Math.round(validCustomerIssued*(1.08+i%3*.04)),
+          monthlyPolicies,
+          todayPolicies,
+          premiumTotal:compulsoryPremium+commercialPremium,
+          compulsoryPremium,
+          commercialPremium,
+          todayPremium:todayPolicies*(compulsoryPremium+commercialPremium)/monthlyPolicies,
+          driverAccidentPolicies,
+          driverAccidentPremium:driverAccidentPolicies*(170+i%4*25),
+          wuyou:{units:wuyouUnits,amount:wuyouAmount,grossProfit:wuyouAmount*(.32+i%4*.025),targetAmount:wuyouAmount*(1.15+i%4*.08)},
+          oldFriend:{units:oldFriendUnits,amount:oldFriendAmount,grossProfit:oldFriendAmount*(.38+i%3*.03),targetAmount:oldFriendAmount*(1.12+i%4*.09)},
+          courtesyCar:{units:courtesyCarUnits,amount:courtesyCarAmount,grossProfit:courtesyCarAmount*(.24+i%4*.025),targetAmount:courtesyCarAmount*(1.18+i%4*.08)},
+          todayInvites:makeInviteMetrics(true),
+          monthInvites:makeInviteMetrics(false),
+          lossReasons:{
+            '价格因素':2+i%6,
+            '转保其他渠道':1+(i*2)%5,
+            '客户失联':1+(i*3)%6,
+            '暂不考虑':1+i%4,
+            '其他原因':1+(i*5)%4
+          },
+          newCarRefunds:i%3+1,
+          retentionRefunds:(i+1)%3+1,
+          renewalCost:monthlyPolicies*(85+i%5*15),
+          renewalFund:monthlyPolicies*(55+i%4*12),
+          renewalFuka:monthlyPolicies*(32+i%3*9),
+          groupInsured:Math.round(customers*(.56+i%6*.022)),
+          manufacturerActive,
+          manufacturerInsured:Math.round(manufacturerActive*(.55+i%4*.025))
+        };
+      });
+      const $=id=>document.getElementById(id);
+      const rate=(numerator,denominator)=>denominator?`${(numerator/denominator*100).toFixed(1)}%`:'—';
+      const number=n=>n.toLocaleString('zh-CN');
+      let invitePeriod='todayInvites';
+      const inviteDefinitions=[
+        {key:'effective',label:'有效招揽率',numerator:'effectiveInvitations',denominator:'invitations',threshold:60},
+        {key:'first',label:'首次任务完成率',numerator:'firstCompleted',denominator:'firstTasks',threshold:75},
+        {key:'repeat',label:'再次任务完成率',numerator:'repeatCompleted',denominator:'repeatTasks',threshold:60},
+        {key:'arrival',label:'预约到店率',numerator:'arrived',denominator:'appointments',threshold:30},
+        {key:'followup',label:'进店前跟进覆盖率',numerator:'preVisitFollowups',denominator:'storeVisits',threshold:20}
+      ];
+      const storeInviteMetrics=store=>inviteDefinitions.map(metric=>{
+        const data=store[invitePeriod];
+        const numerator=data[metric.numerator];
+        const denominator=data[metric.denominator];
+        return {...metric,value:denominator?numerator/denominator*100:0};
+      });
+      const filtered=()=>stores.filter(s=>
+        (!$('region').value||s.region===$('region').value)&&
+        (!$('brand').value||s.brand===$('brand').value)&&
+        s.name.includes($('search').value.trim())
+      );
+      const totals=list=>list.reduce((t,s)=>({
+        customers:t.customers+s.customers,
+        groupInsured:t.groupInsured+s.groupInsured,
+        manufacturerActive:t.manufacturerActive+s.manufacturerActive,
+        manufacturerInsured:t.manufacturerInsured+s.manufacturerInsured,
+        monthlyPolicies:t.monthlyPolicies+s.monthlyPolicies,
+        todayPolicies:t.todayPolicies+s.todayPolicies,
+        premiumTotal:t.premiumTotal+s.premiumTotal,
+        compulsoryPremium:t.compulsoryPremium+s.compulsoryPremium,
+        commercialPremium:t.commercialPremium+s.commercialPremium,
+        todayPremium:t.todayPremium+s.todayPremium,
+        driverAccidentPolicies:t.driverAccidentPolicies+s.driverAccidentPolicies,
+        driverAccidentPremium:t.driverAccidentPremium+s.driverAccidentPremium,
+        newCarRefunds:t.newCarRefunds+s.newCarRefunds,
+        retentionRefunds:t.retentionRefunds+s.retentionRefunds,
+        renewalCost:t.renewalCost+s.renewalCost,
+        renewalFund:t.renewalFund+s.renewalFund,
+        renewalFuka:t.renewalFuka+s.renewalFuka
+      }),{
+        customers:0,groupInsured:0,manufacturerActive:0,manufacturerInsured:0,
+        monthlyPolicies:0,todayPolicies:0,premiumTotal:0,compulsoryPremium:0,commercialPremium:0,
+        todayPremium:0,driverAccidentPolicies:0,driverAccidentPremium:0,
+        newCarRefunds:0,retentionRefunds:0,renewalCost:0,renewalFund:0,renewalFuka:0
+      });
+      const metricButton=(metric,label,primary=false)=>`<button class="metric-button${primary?' primary':''}" data-detail="${metric}" aria-label="查看${label}的各店情况">`;
+      function renderAiAdvice(list){
+        const container=$('ai-advice-list');
+        if(!list.length){
+          container.innerHTML='<div class="ai-advice-empty">当前筛选没有门店数据，暂无法生成管理建议。</div>';
+          return;
+        }
+        const groupRate=list.reduce((sum,s)=>sum+s.groupInsured,0)/list.reduce((sum,s)=>sum+s.customers,0);
+        const lowestCoverage=[...list].sort((a,b)=>a.groupInsured/a.customers-b.groupInsured/b.customers)[0];
+        const products=[
+          {name:'无忧车',key:'wuyou'},
+          {name:'老友汇',key:'oldFriend'},
+          {name:'代步车',key:'courtesyCar'}
+        ].map(product=>{
+          const sum=list.reduce((result,s)=>({
+            amount:result.amount+s[product.key].amount,
+            target:result.target+s[product.key].targetAmount
+          }),{amount:0,target:0});
+          return {...product,achievement:sum.target?sum.amount/sum.target*100:0};
+        }).sort((a,b)=>a.achievement-b.achievement)[0];
+        const advice=[
+          ['客户覆盖',`当前集团活跃客户在保率为 ${(groupRate*100).toFixed(1)}%；建议优先复盘${lowestCoverage.name}（${(lowestCoverage.groupInsured/lowestCoverage.customers*100).toFixed(1)}%），针对未在保客户按到期时间分层跟进。`],
+          ['副营目标',`${products.name}金额目标达成率为 ${products.achievement.toFixed(1)}%，是当前副营产品中最低项；建议拆解门店目标差距，检查邀约、转化及产品组合。`],
+          ['行动闭环','建议将低覆盖客户与副营未达标门店纳入本周经营例会，明确责任人、完成时限及复盘指标。']
+        ];
+        container.innerHTML=advice.map(([title,text])=>`
+          <article class="ai-advice-item"><strong>${title}</strong><p>${text}</p></article>
+        `).join('');
+      }
+      function render(){
+        const list=filtered();
+        $('scope').textContent=`${list.length} / ${stores.length} 家门店`;
+        renderAiAdvice(list);
+        if(!list.length){
+          $('renewal-content').innerHTML='<div class="empty">当前筛选范围没有门店，暂无续保数据。</div>';
+          return;
+        }
+        const t=totals(list);
+        const ranked=[...list].sort((a,b)=>b.groupInsured/b.customers-a.groupInsured/a.customers);
+        const amount=value=>value>=10000?`${(value/10000).toFixed(1)} 万元`:`${number(Math.round(value))} 元`;
+        const productionMetrics=[
+          ['本月出单数',`${number(t.monthlyPolicies)} 单`],
+          ['今日出单数',`${number(t.todayPolicies)} 单`],
+          ['保费金额（交强+商业）',amount(t.premiumTotal)],
+          ['单交强占比',rate(t.compulsoryPremium,t.premiumTotal)],
+          ['单商业占比',rate(t.commercialPremium,t.premiumTotal)],
+          ['商业险金额',amount(t.commercialPremium)],
+          ['今日金额',amount(t.todayPremium)],
+          ['单车保费',amount(t.monthlyPolicies?t.premiumTotal/t.monthlyPolicies:0)],
+          ['驾意险金额',amount(t.driverAccidentPremium)],
+          ['驾意险渗透率',rate(t.driverAccidentPolicies,t.monthlyPolicies)]
+        ];
+        const refundMetrics=[
+          ['新车退单',`${number(t.newCarRefunds)} 单`],
+          ['保客退单',`${number(t.retentionRefunds)} 单`]
+        ];
+        const renewalResourceMetrics=[
+          ['续保成本',amount(t.renewalCost)],
+          ['基金',amount(t.renewalFund)],
+          ['福卡',amount(t.renewalFuka)]
+        ];
+        const productMetrics=[
+          ['无忧车','wuyou'],
+          ['老友汇','oldFriend'],
+          ['代步车','courtesyCar']
+        ].map(([label,key])=>{
+          const totals=list.reduce((result,store)=>({
+            units:result.units+store[key].units,
+            amount:result.amount+store[key].amount,
+            grossProfit:result.grossProfit+store[key].grossProfit,
+            targetAmount:result.targetAmount+store[key].targetAmount
+          }),{units:0,amount:0,grossProfit:0,targetAmount:0});
+          return {label,...totals,achievement:totals.targetAmount?totals.amount/totals.targetAmount*100:0};
+        });
+        const lossAnalysis=lossReasonNames.map(reason=>({
+          reason,
+          count:list.reduce((sum,store)=>sum+store.lossReasons[reason],0)
+        }));
+        const totalLosses=lossAnalysis.reduce((sum,item)=>sum+item.count,0);
+        const monthlyTaskTotal=list.reduce((sum,store)=>sum+store.monthInvites.firstTasks+store.monthInvites.repeatTasks,0);
+        const lossTaskRate=monthlyTaskTotal?totalLosses/monthlyTaskTotal*100:0;
+        lossAnalysis.sort((a,b)=>b.count-a.count);
+        const lossSharePoints=lossAnalysis.map(item=>totalLosses?Math.round(item.count/totalLosses*10000):0);
+        if(totalLosses){
+          const largestShareIndex=lossAnalysis.findIndex(item=>item.count===lossAnalysis[0].count);
+          lossSharePoints[largestShareIndex]+=10000-lossSharePoints.reduce((sum,share)=>sum+share,0);
+        }
+        const inviteMetrics=(periodKey)=>{
+          const metrics=list.reduce((sum,store)=>{
+            const current=store[periodKey];
+            for(const key of Object.keys(sum))sum[key]+=current[key];
+            return sum;
+          },{invitations:0,effectiveInvitations:0,firstTasks:0,firstCompleted:0,repeatTasks:0,repeatCompleted:0,appointments:0,arrived:0,storeVisits:0,preVisitFollowups:0});
+          return [
+            {label:'有效招揽率',rate:metrics.effectiveInvitations,of:metrics.invitations,detail:`有效 ${number(metrics.effectiveInvitations)} / 招揽 ${number(metrics.invitations)}`},
+            {label:'首次任务完成率',rate:metrics.firstCompleted,of:metrics.firstTasks,detail:`完成 ${number(metrics.firstCompleted)} / 任务 ${number(metrics.firstTasks)} · 未完成 ${number(metrics.firstTasks-metrics.firstCompleted)}`},
+            {label:'再次任务完成率',rate:metrics.repeatCompleted,of:metrics.repeatTasks,detail:`完成 ${number(metrics.repeatCompleted)} / 任务 ${number(metrics.repeatTasks)} · 未完成 ${number(metrics.repeatTasks-metrics.repeatCompleted)}`},
+            {label:'预约到店率',rate:metrics.arrived,of:metrics.appointments,detail:`预约且已到店 ${number(metrics.arrived)} / 预约 ${number(metrics.appointments)}`},
+            {label:'进店前跟进覆盖率',rate:metrics.preVisitFollowups,of:metrics.storeVisits,detail:`前15天有跟进 ${number(metrics.preVisitFollowups)} / 进店 ${number(metrics.storeVisits)}`}
+          ].map(metric=>({...metric,value:metric.of?metric.rate/metric.of*100:0}));
+        };
+        const invitationAlerts=list.map(store=>({
+          store,
+          issues:storeInviteMetrics(store).filter(metric=>metric.value<metric.threshold)
+        })).filter(item=>item.issues.length);
+        $('renewal-content').innerHTML=`
+          <div class="summary-cards">
+            <div class="coverage-card">
+              ${metricButton('customers','近一年活跃客户数',true)}
+                <small>近一年活跃客户数</small>
+                <span class="value">${number(t.customers)}<em>人</em></span>
+                <span class="note">近一年活跃客户 · 点击查看门店</span>
+              </button>
+              <div class="coverage-metrics">
+                ${metricButton('group','集团活跃客户在保率')}
+                  <small>集团活跃客户在保率</small>
+                  <span class="value">${rate(t.groupInsured,t.customers)}</span>
+                  <span class="note">${number(t.groupInsured)} / ${number(t.customers)} 人 · 点击数字查看各店</span>
+                </button>
+                ${metricButton('manufacturer','厂家活跃客户数在保率')}
+                  <small>厂家活跃客户数在保率</small>
+                  <span class="value">${rate(t.manufacturerInsured,t.manufacturerActive)}</span>
+                  <span class="note">${number(t.manufacturerInsured)} / ${number(t.manufacturerActive)} 人 · 点击数字查看各店</span>
+                </button>
+              </div>
+            </div>
+            <section class="production-card" aria-label="续保出单及保费金额">
+              <div class="production-head">
+                <h3>出单与保费</h3>
+                <div class="production-actions"><small>当前筛选 · 本月模拟</small><button class="detail-button" type="button" data-production-details>查看各店明细</button></div>
+              </div>
+              <div class="production-grid">${productionMetrics.map(([label,value])=>`
+                <div class="production-metric"><small>${label}</small><strong class="production-value">${value}</strong></div>
+              `).join('')}</div>
+              <div class="production-note">单交强占比 = 交强险保费 / 保费总额；单商业占比 = 商业险保费 / 保费总额。驾意险渗透率按驾意险出单数 / 本月出单数估算；单车保费按保费总额 / 本月出单数估算。均为虚构示例。</div>
+            </section>
+          </div>
+          <div class="supplementary-cards">
+            <section class="supplementary-card" aria-label="退单">
+              <div class="supplementary-head"><h3>退单</h3><small>当前筛选 · 本月模拟</small></div>
+              <div class="supplementary-grid">${refundMetrics.map(([label,value])=>`
+                <div class="supplementary-metric"><small>${label}</small><strong class="supplementary-value">${value}</strong></div>
+              `).join('')}</div>
+            </section>
+            <section class="supplementary-card" aria-label="续保成本与资源">
+              <div class="supplementary-head"><h3>续保成本与资源</h3><small>当前筛选 · 本月模拟</small></div>
+              <div class="supplementary-grid">${renewalResourceMetrics.map(([label,value])=>`
+                <div class="supplementary-metric"><small>${label}</small><strong class="supplementary-value">${value}</strong></div>
+              `).join('')}</div>
+            </section>
+          </div>
+          <div class="section"><h2>副营产品</h2><small>台次、金额、毛利及金额目标达成率 · 当前筛选 · 本月模拟</small></div>
+          <div class="product-cards">
+            ${productMetrics.map(product=>`
+              <section class="product-card" aria-label="${product.label}副营产品">
+                <div class="product-card-head"><h3>${product.label}</h3><small>本月 · 模拟</small></div>
+                <div class="product-metrics">
+                  <div class="product-metric"><small>台次</small><strong class="product-value">${number(product.units)} 台</strong></div>
+                  <div class="product-metric"><small>金额</small><strong class="product-value">${amount(product.amount)}</strong></div>
+                  <div class="product-metric"><small>毛利</small><strong class="product-value">${amount(product.grossProfit)}</strong></div>
+                  <div class="product-metric">
+                    <small>目标达成 · 按金额</small>
+                    <strong class="product-value">${product.achievement.toFixed(1)}%</strong>
+                    <div class="target-progress" role="img" aria-label="目标达成 ${product.achievement.toFixed(1)}%"><span style="width:${Math.min(product.achievement,100)}%"></span></div>
+                    <small class="target-note">实际 ${amount(product.amount)} / 目标 ${amount(product.targetAmount)}</small>
+                  </div>
+                </div>
+              </section>
+            `).join('')}
+          </div>
+          <section class="invitation-panel" aria-label="邀约任务情况">
+            <div class="invitation-head">
+              <div class="invitation-heading"><h2>邀约任务情况</h2><small>当前筛选 · ${invitePeriod==='todayInvites'?'今日':'本月'}模拟</small></div>
+              <div class="invitation-actions">
+                <div class="invitation-toggle" role="tablist" aria-label="邀约任务统计周期">
+                  <button type="button" role="tab" data-invite-period="todayInvites" aria-selected="${invitePeriod==='todayInvites'}">今日</button>
+                  <button type="button" role="tab" data-invite-period="monthInvites" aria-selected="${invitePeriod==='monthInvites'}">本月</button>
+                </div>
+                <button type="button" class="detail-button" data-invite-details>各店明细</button>
+              </div>
+            </div>
+            <div class="invitation-grid" aria-live="polite">${inviteMetrics(invitePeriod).map(metric=>`
+              <article class="invitation-card">
+                <small>${metric.label}</small>
+                <strong class="invitation-value">${metric.value.toFixed(2)}%</strong>
+                <span class="invitation-detail">${metric.detail}</span>
+              </article>
+            `).join('')}</div>
+            <div class="invitation-alerts" aria-label="邀约异常门店提醒">
+              <div class="invitation-alert-head"><strong>邀约异常门店提醒</strong><span class="invitation-alert-count">${invitationAlerts.length} 家门店低于预警线</span></div>
+              ${invitationAlerts.length?`<div class="invitation-alert-list">${invitationAlerts.map(({store,issues})=>`
+                <div class="invitation-alert-row">
+                  <span class="invitation-alert-store">${store.name}</span>
+                  <span class="invitation-alert-issues">${issues.map(issue=>`<span class="invitation-alert-issue">${issue.label} ${issue.value.toFixed(1)}% / ${issue.threshold}%</span>`).join('')}</span>
+                </div>
+              `).join('')}</div>`:'<p class="invitation-alert-empty">当前筛选范围内，各店邀约指标均达到预警线。</p>'}
+            </div>
+          </section>
+          <div class="section"><h2>战败情况</h2><small>本月战败分析 · 当前筛选</small></div>
+          <section class="panel loss-panel" aria-label="本月战败分析">
+            <div class="panel-head"><div><h3>本月战败分析</h3><small>战败原因数量及占比 · 当前筛选门店</small></div>
+              <div class="loss-summary">
+                <span class="tag">总战败 ${number(totalLosses)} 单</span>
+                <span class="tag loss-task-tag">占本月任务<strong>${lossTaskRate.toFixed(2)}%</strong></span>
+                <button type="button" class="detail-button" data-loss-details>各店明细</button>
+              </div>
+            </div>
+            <div class="loss-analysis-grid">${lossAnalysis.map((item,index)=>{
+              const share=totalLosses?item.count/totalLosses*100:0;
+              return `<article class="loss-cause${index===0?' is-leading':''}">
+                <div class="loss-cause-label-row"><span class="loss-cause-label">${item.reason}</span>${index===0?'<span class="loss-cause-badge">最高原因</span>':''}</div>
+                <div class="loss-cause-total"><strong>${number(item.count)}</strong><span>单</span></div>
+                <div class="loss-cause-share"><span>占比</span><strong>${(lossSharePoints[index]/100).toFixed(2)}%</strong></div>
+                <div class="loss-progress" role="img" aria-label="${item.reason}占比 ${share.toFixed(2)}%"><span style="width:${share}%"></span></div>
+              </article>`;
+            }).join('')}</div>
+            <div class="loss-note">战败原因占比 = 该原因战败数 / 总战败数；总战败占本月任务比例 = 总战败数 / 本月首次与再次任务数合计。演示数据，实际战败原因分类及统计口径需与业务确认。</div>
+          </section>
+          <div class="definition"><b>活跃客户口径：</b>近一年有有效保险历史或有有效工单的去重客户。集团在保率以集团活跃客户数为分母；厂家在保率以厂家活跃客户数为分母。</div>
+          <div class="section"><h2>各店活跃客户在保率</h2><small>集团口径 · 点击门店查看双口径明细</small></div>
+          <div class="panel">
+            <div class="panel-head"><div><h3>集团口径在保率 · 门店排名</h3><small>集团活跃且有有效保险的客户 / 集团活跃客户</small></div><span class="tag">${list.length} 家门店</span></div>
+            <div class="chart">${ranked.map(s=>{
+              const value=s.groupInsured/s.customers*100;
+              const color=value<60?'#d28c7c':value<68?'#d4ae69':'#5f9faa';
+              return `<div class="bar-row">
+                <button class="store-name" data-store="${s.id}">${s.name}</button>
+                <div class="track" role="img" aria-label="${s.name}集团活跃客户在保率 ${value.toFixed(1)}%"><div class="fill" style="width:${value}%;background:${color}"></div></div>
+                <span class="percent">${value.toFixed(1)}%</span>
+              </div>`;
+            }).join('')}</div>
+            <div class="chart-foot"><span>在保率 = 当前有效保险客户 / 集团活跃客户</span><span>门店数据为模拟示例</span></div>
+          </div>
+          <div class="section"><h2>集团续保管理建议</h2><small>基于活跃客户识别与在保覆盖情况</small></div>
+          <div class="plans">
+            <article class="card priority"><h3>补齐客户识别</h3><p class="action">统一有效保险历史与有效工单的客户匹配规则，优先核对未匹配、重复及跨店归属客户。</p><small>牵头：集团客户运营 / 数据治理</small></article>
+            <article class="card"><h3>聚焦未在保客户</h3><p class="action">按到期时间、客户价值和最近联系结果分层派发任务，记录触达结果与下一步计划。</p><small>牵头：门店续保团队</small></article>
+            <article class="card"><h3>集团周度复盘</h3><p class="action">并列跟踪集团与厂家口径覆盖率，先核实分母差异，再对低覆盖门店复盘客户结构与执行过程。</p><small>牵头：集团保客负责人 · 每周复盘</small></article>
+          </div>`;
+      }
+      function showDetails(metric,storeId){
+        const list=filtered();
+        const selected=storeId===undefined?list:list.filter(s=>s.id===Number(storeId));
+        const names={customers:'近一年活跃客户数',group:'集团活跃客户在保率',manufacturer:'厂家活跃客户数在保率'};
+        $('dialog-title').textContent=storeId===undefined?`${names[metric]} · 门店分布`:`${selected[0]?.name||'门店'} · 活跃客户在保情况`;
+        $('dialog-content').innerHTML=`
+          <p class="muted">当前筛选范围 · ${selected.length} 家门店 · 虚构示例数据</p>
+          <div class="table-wrap"><table><thead><tr><th>门店 / 区域</th><th>有效客户数</th><th>有效客户出单数</th><th>活跃客户在保率</th><th>总出单数</th><th>厂家活跃客户在保率</th></tr></thead>
+            <tbody>${selected.map(s=>`<tr><td>${s.name} / ${s.region}</td>
+              <td>${number(s.validCustomers)} 人</td>
+              <td>${number(s.validCustomerIssued)} 人</td>
+              <td>${rate(s.groupInsured,s.customers)}<small>${number(s.groupInsured)} / ${number(s.customers)} 活跃客户</small></td>
+              <td>${number(s.totalPolicies)} 单</td>
+              <td>${rate(s.manufacturerInsured,s.manufacturerActive)}<small>${number(s.manufacturerInsured)} / ${number(s.manufacturerActive)} 厂家活跃客户</small></td></tr>`).join('')}</tbody>
+          </table></div>
+          <p class="foot">活跃客户：近一年有有效保险历史或有效工单的去重客户。活跃客户在保率按集团活跃客户为分母；厂家活跃客户在保率按厂家活跃客户为分母。有效客户与出单统计为虚构示例，正式客户筛选、保单归属、跨店去重及出单口径需与集团确认。</p>`;
+        $('details').showModal();
+      }
+      function showProductionDetails(){
+        const list=filtered();
+        const formatAmount=value=>value>=10000?`${(value/10000).toFixed(1)} 万元`:`${number(Math.round(value))} 元`;
+        $('dialog-title').textContent='出单与保费 · 各店明细';
+        $('dialog-content').innerHTML=`
+          <p class="muted">当前筛选范围 · ${list.length} 家门店 · 本月模拟数据</p>
+          <div class="table-wrap"><table class="production-detail-table"><thead><tr>
+            <th>门店 / 区域</th><th>本月出单数</th><th>今日出单数</th><th>保费金额（交强+商业）</th>
+            <th>单交强占比</th><th>单商业占比</th><th>商业险金额</th><th>今日金额</th>
+            <th>单车保费</th><th>驾意险金额</th><th>驾意险渗透率</th>
+          </tr></thead><tbody>${list.map(s=>`<tr>
+            <td>${s.name} / ${s.region}</td>
+            <td>${number(s.monthlyPolicies)} 单</td>
+            <td>${number(s.todayPolicies)} 单</td>
+            <td>${formatAmount(s.premiumTotal)}</td>
+            <td>${rate(s.compulsoryPremium,s.premiumTotal)}</td>
+            <td>${rate(s.commercialPremium,s.premiumTotal)}</td>
+            <td>${formatAmount(s.commercialPremium)}</td>
+            <td>${formatAmount(s.todayPremium)}</td>
+            <td>${formatAmount(s.monthlyPolicies?s.premiumTotal/s.monthlyPolicies:0)}</td>
+            <td>${formatAmount(s.driverAccidentPremium)}</td>
+            <td>${rate(s.driverAccidentPolicies,s.monthlyPolicies)}</td>
+          </tr>`).join('')}</tbody></table></div>
+          <p class="foot">金额、占比和渗透率均为虚构示例；占比按对应险种保费 / 保费总额计算，单车保费按保费总额 / 本月出单数计算，驾意险渗透率按驾意险出单数 / 本月出单数估算。</p>`;
+        $('details').showModal();
+      }
+      function showInvitationDetails(){
+        const list=filtered();
+        const periodName=invitePeriod==='todayInvites'?'今日':'本月';
+        $('dialog-title').textContent=`邀约任务 · ${periodName}各店明细`;
+        $('dialog-content').innerHTML=`
+          <p class="muted">当前筛选范围 · ${list.length} 家门店 · ${periodName}模拟数据；低于各指标预警线的数值以红色标出。</p>
+          <div class="table-wrap"><table class="invitation-detail-table"><thead><tr>
+            <th>门店 / 区域</th><th>有效招揽率<br><small>预警 &lt; 60%</small></th>
+            <th>首次任务完成率<br><small>预警 &lt; 75%</small></th><th>再次任务完成率<br><small>预警 &lt; 60%</small></th>
+            <th>预约到店率<br><small>预警 &lt; 30%</small></th><th>进店前跟进覆盖率<br><small>预警 &lt; 20%</small></th>
+            <th>异常提醒</th>
+          </tr></thead><tbody>${list.map(store=>{
+            const metrics=storeInviteMetrics(store);
+            const issues=metrics.filter(metric=>metric.value<metric.threshold);
+            return `<tr><td>${store.name} / ${store.region}</td>
+              ${metrics.map(metric=>`<td class="${metric.value<metric.threshold?'invite-warning':''}">${metric.value.toFixed(2)}%</td>`).join('')}
+              <td>${issues.length?issues.map(issue=>`${issue.label}低于${issue.threshold}%`).join('、'):'—'}</td></tr>`;
+          }).join('')}</tbody></table></div>`;
+        $('details').showModal();
+      }
+      function showLossDetails(){
+        const list=filtered();
+        const storesWithLosses=list.map(store=>{
+          const reasonTotal=lossReasonNames.reduce((sum,reason)=>sum+store.lossReasons[reason],0);
+          const monthlyTasks=store.monthInvites.firstTasks+store.monthInvites.repeatTasks;
+          return {store,reasonTotal,monthlyTasks,taskRate:monthlyTasks?reasonTotal/monthlyTasks*100:0};
+        });
+        const totals=storesWithLosses.reduce((sum,item)=>{
+          sum.losses+=item.reasonTotal;
+          sum.monthlyTasks+=item.monthlyTasks;
+          for(const reason of lossReasonNames)sum.reasons[reason]+=item.store.lossReasons[reason];
+          return sum;
+        },{losses:0,monthlyTasks:0,reasons:Object.fromEntries(lossReasonNames.map(reason=>[reason,0]))});
+        $('dialog-title').textContent='本月战败分析 · 各店明细';
+        $('dialog-content').innerHTML=`
+          <p class="muted">当前筛选范围 · ${list.length} 家门店 · 原因占比按各店总战败数计算；任务占比按本月首次与再次任务数合计计算。</p>
+          <div class="table-wrap"><table class="loss-detail-table"><thead><tr>
+            <th>门店 / 区域</th><th>总战败数</th><th>占本月任务</th>
+            ${lossReasonNames.map(reason=>`<th>${reason}<br><small>数量 / 占本店战败</small></th>`).join('')}
+          </tr></thead><tbody>${storesWithLosses.map(({store,reasonTotal,taskRate})=>`
+            <tr><td>${store.name} / ${store.region}</td><td>${number(reasonTotal)} 单</td><td>${taskRate.toFixed(2)}%</td>
+              ${lossReasonNames.map(reason=>{
+                const count=store.lossReasons[reason];
+                const share=reasonTotal?count/reasonTotal*100:0;
+                return `<td>${number(count)} 单<small>${share.toFixed(2)}%</small></td>`;
+              }).join('')}
+            </tr>`).join('')}</tbody><tfoot><tr>
+            <td>筛选范围合计</td><td>${number(totals.losses)} 单</td>
+            <td>${totals.monthlyTasks?`${(totals.losses/totals.monthlyTasks*100).toFixed(2)}%`:'—'}</td>
+            ${lossReasonNames.map(reason=>{
+              const share=totals.losses?totals.reasons[reason]/totals.losses*100:0;
+              return `<td>${number(totals.reasons[reason])} 单<small>${share.toFixed(2)}%</small></td>`;
+            }).join('')}
+          </tr></tfoot></table></div>
+          <p class="foot">演示数据，实际战败原因分类及门店归属口径需与业务确认。</p>`;
+        $('details').showModal();
+      }
+      for(const [id,values] of [['region',regions],['brand',brands]]){
+        $(id).insertAdjacentHTML('beforeend',values.map(v=>`<option value="${v}">${v}</option>`).join(''));
+      }
+      document.querySelectorAll('[data-tab]').forEach(button=>button.addEventListener('click',()=>{
+        const renewal=button.dataset.tab==='renewal';
+        document.querySelectorAll('[data-tab]').forEach(tab=>{
+          const active=tab===button;
+          tab.classList.toggle('active',active);
+          tab.setAttribute('aria-selected',String(active));
+        });
+        $('renewal-panel').hidden=!renewal;
+        $('service-panel').hidden=renewal;
+      }));
+      ['region','brand','search'].forEach(id=>$(id).addEventListener('input',render));
+      document.addEventListener('click',event=>{
+        const invitePeriodButton=event.target.closest('[data-invite-period]');
+        if(invitePeriodButton){
+          invitePeriod=invitePeriodButton.dataset.invitePeriod;
+          render();
+          return;
+        }
+        if(event.target.closest('[data-invite-details]')){showInvitationDetails();return;}
+        if(event.target.closest('[data-loss-details]')){showLossDetails();return;}
+        if(event.target.closest('[data-production-details]')){showProductionDetails();return;}
+        const detail=event.target.closest('[data-detail]');
+        if(detail){showDetails(detail.dataset.detail);return;}
+        const store=event.target.closest('[data-store]');
+        if(store)showDetails('customers',store.dataset.store);
+      });
+      $('dialog-close').addEventListener('click',()=>$('details').close());
+      $('details').addEventListener('click',event=>{
+        if(event.target===$('details'))$('details').close();
+      });
+      render();
+    })();
+  </script>
+</body>
+</html>
